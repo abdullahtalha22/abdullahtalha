@@ -52,7 +52,7 @@ export default function App() {
   return (
     <div className="shell">
       <header>
-        <a href="#home" className="brand">&lt;AbdullahTalha /&gt;</a>
+        <a href="#home" className="brand">Abdullah Talha</a>
         <nav>
           {tabs.map((t) => (
             <a key={t} href={`#${t.toLowerCase()}`} aria-current={tab === t ? "page" : undefined}>{t}</a>
@@ -69,15 +69,14 @@ export default function App() {
               <a className="btn" href="#projects">View projects</a>
               <a className="btn ghost" href="#contact">Contact me</a>
             </div>
-            <figure className="window">
-              <div className="bar"><i /><i /><i /> developer.cs</div>
+            <div className="portrait">
               <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
-              <pre>{`var developer = new {
-  Name  = "Abdullah Talha",
-  City  = "Islamabad",
-  Stack = new[] { "Flutter", ".NET" }
-};`}</pre>
-            </figure>
+              <dl>
+                <div><dt>Mobile</dt><dd>Flutter, Dart, Firebase</dd></div>
+                <div><dt>Backend</dt><dd>C#, ASP.NET Core</dd></div>
+                <div><dt>Database</dt><dd>SQL Server</dd></div>
+              </dl>
+            </div>
           </div>
         )}
 
