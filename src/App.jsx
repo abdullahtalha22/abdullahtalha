@@ -42,8 +42,6 @@ const hide = (e) => (e.currentTarget.style.display = "none");
 
 export default function App() {
   const [tab, setTab] = useState(fromHash);
-  const [pick, setPick] = useState(0);
-  const [name, text, stack, img] = projects[pick];
 
   const [role, setRole] = useState(0);
 
@@ -112,18 +110,22 @@ export default function App() {
         {tab === "Projects" && (
           <div>
             <h2>Projects</h2>
-            <div className="explorer">
-              <div className="list">
-                {projects.map(([n], i) => (
-                  <button key={n} aria-pressed={i === pick} onClick={() => setPick(i)}>{n}</button>
-                ))}
-              </div>
-              <article className="card detail" key={name}>
-                <img src={`/${img}.png`} alt={`${name} screenshot`} onError={hide} />
-                <h3>{name}</h3>
-                <p>{text}</p>
-                <code>{stack}</code>
-              </article>
+            <div className="grid">
+              {projects.map(([name, text, stack, img]) => (
+                <article className="card project" key={name}>
+                  <div className="shot">
+                    {name[0]}
+                    <img src={`/${img}.png`} alt={`${name} screenshot`} onError={hide} />
+                  </div>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                  <code>{stack}</code>
+                </article>
+              ))}
+              <a className="card project more" href="https://github.com/abdullahtalha22" target="_blank" rel="noreferrer">
+                <h3>More on GitHub</h3>
+                <p>Browse my code</p>
+              </a>
             </div>
           </div>
         )}
