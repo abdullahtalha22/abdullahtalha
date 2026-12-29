@@ -282,7 +282,7 @@ export default function App() {
       <div className="contact-item">
         <i className="fas fa-phone contact-icon phone"></i>
         <h3 className="contact-subheading">PHONE</h3>
-        <p className="contact-text">+92 345 9625775</p>
+        <p className="contact-text">+92 302 8814246</p>
       </div>
 
       {/* Email */}
@@ -296,7 +296,7 @@ export default function App() {
       <div className="contact-item">
         <i className="fas fa-map-marker-alt contact-icon address"></i>
         <h3 className="contact-subheading">ADDRESS</h3>
-        <p className="contact-text">Abbottabad, Pakistan</p>
+        <p className="contact-text">Islamabad, Pakistan</p>
       </div>
 
       {/* Socials */}
