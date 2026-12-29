@@ -36,12 +36,21 @@ const certificates = [
 
 const tabs = ["Home", "About", "Projects", "Skills", "Journey", "Contact"];
 const fromHash = () => tabs.find((t) => "#" + t.toLowerCase() === window.location.hash) || "Home";
+const roles = ["Software Engineer", "Flutter Developer", ".NET Developer", "Mobile App Developer"];
+const stackList = ["Flutter","Dart","Firebase","C#","ASP.NET Core","SQL Server","REST APIs","Entity Framework","Git","Postman"];
 const hide = (e) => (e.currentTarget.style.display = "none");
 
 export default function App() {
   const [tab, setTab] = useState(fromHash);
   const [pick, setPick] = useState(0);
   const [name, text, stack, img] = projects[pick];
+
+  const [role, setRole] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setRole((r) => (r + 1) % roles.length), 2800);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const sync = () => setTab(fromHash());
@@ -62,20 +71,23 @@ export default function App() {
 
       <main key={tab}>
         {tab === "Home" && (
-          <div className="split">
-            <div>
-              <h1>Software engineer building mobile apps and secure backends.</h1>
-              <p className="lead">I’m Abdullah Talha. I work with Flutter, Firebase, C# and ASP.NET Core.</p>
-              <a className="btn" href="#projects">View projects</a>
-              <a className="btn ghost" href="#contact">Contact me</a>
+          <div>
+            <div className="split">
+              <div className="intro">
+                <p className="hello">👋 Hello, I’m Abdullah Talha</p>
+                <h1><span className="role" key={role}>{roles[role]}</span></h1>
+                <p className="lead">I build mobile apps and secure backends with Flutter, Firebase, C# and ASP.NET Core.</p>
+                <a className="btn" href="#projects">View projects</a>
+                <a className="btn ghost" href="#contact">Hire me</a>
+              </div>
+              <div className="orbit">
+                <div className="ring" />
+                <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
+                {["Flutter", ".NET", "Firebase", "SQL"].map((x) => <span key={x}>{x}</span>)}
+              </div>
             </div>
-            <div className="portrait">
-              <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
-              <dl>
-                <div><dt>Mobile</dt><dd>Flutter, Dart, Firebase</dd></div>
-                <div><dt>Backend</dt><dd>C#, ASP.NET Core</dd></div>
-                <div><dt>Database</dt><dd>SQL Server</dd></div>
-              </dl>
+            <div className="marquee" aria-hidden="true">
+              <div>{[...stackList, ...stackList].map((x, i) => <span key={i}>{x}</span>)}</div>
             </div>
           </div>
         )}
