@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+
 const projects = [
   ["Pakistan Tax Calculator", "Calculates withholding tax, salary tax and PTA mobile device tax using real tax-authority APIs.", "Flutter, Firebase, REST APIs", "tax-calculator"],
   ["SoulVerse", "Islamic spiritual app with daily Quranic verses, prayers and push notifications.", "Flutter, Firebase", "soulverse"],
@@ -32,80 +34,131 @@ const certificates = [
   "Diploma in Computer Hardware and Software, AICMT, Apr 2012",
 ];
 
+const tabs = ["Home", "About", "Projects", "Skills", "Journey", "Contact"];
+const fromHash = () => tabs.find((t) => "#" + t.toLowerCase() === window.location.hash) || "Home";
 const hide = (e) => (e.currentTarget.style.display = "none");
 
 export default function App() {
+  const [tab, setTab] = useState(fromHash);
+  const [pick, setPick] = useState(0);
+  const [name, text, stack, img] = projects[pick];
+
+  useEffect(() => {
+    const sync = () => setTab(fromHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
   return (
-    <>
-      <header className="nav">
-        <a href="#top" className="brand">Abdullah Talha</a>
+    <div className="shell">
+      <header>
+        <a href="#home" className="brand">&lt;AbdullahTalha /&gt;</a>
         <nav>
-          {["Projects", "Skills", "Journey", "Contact"].map((s) => (
-            <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>
+          {tabs.map((t) => (
+            <a key={t} href={`#${t.toLowerCase()}`} aria-current={tab === t ? "page" : undefined}>{t}</a>
           ))}
         </nav>
       </header>
 
-      <main id="top">
-        <section className="hero">
-          <div>
-            <h1>I build mobile apps and the backends behind them.</h1>
-            <p>
-              I’m Abdullah Talha, a software engineer in Islamabad working with
-              Flutter and .NET. My work includes enterprise fintech applications,
-              authentication modules and REST API integration.
-            </p>
-            <a className="btn" href="#projects">See my projects</a>
-            <a className="btn ghost" href="/resume.pdf" download>Download resume</a>
+      <main key={tab}>
+        {tab === "Home" && (
+          <div className="split">
+            <div>
+              <h1>Software engineer building mobile apps and secure backends.</h1>
+              <p className="lead">I’m Abdullah Talha. I work with Flutter, Firebase, C# and ASP.NET Core.</p>
+              <a className="btn" href="#projects">View projects</a>
+              <a className="btn ghost" href="#contact">Contact me</a>
+            </div>
+            <figure className="window">
+              <div className="bar"><i /><i /><i /> developer.cs</div>
+              <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
+              <pre>{`var developer = new {
+  Name  = "Abdullah Talha",
+  City  = "Islamabad",
+  Stack = new[] { "Flutter", ".NET" }
+};`}</pre>
+            </figure>
           </div>
-          <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
-        </section>
+        )}
 
-        <section id="projects">
-          <h2>Projects</h2>
-          <div className="projects">
-            {projects.map(([name, text, stack, img]) => (
-              <article key={name}>
+        {tab === "About" && (
+          <div className="split">
+            <div>
+              <h2>About me</h2>
+              <p className="lead">I combine practical mobile development with growing backend expertise, and deliver full-stack solutions independently.</p>
+            </div>
+            <div className="cards">
+              {[
+                ["Enterprise fintech", "Hands-on work with fintech applications and authentication modules."],
+                ["Secure access", "Claims, roles, permissions and careful data handling."],
+                ["APIs and data", "REST integration, SQL Server and database design."],
+                ["Idea to delivery", "Requirement analysis, planning and deployment as a freelancer."],
+              ].map(([h, p]) => <div className="card" key={h}><h3>{h}</h3><p>{p}</p></div>)}
+            </div>
+          </div>
+        )}
+
+        {tab === "Projects" && (
+          <div>
+            <h2>Projects</h2>
+            <div className="explorer">
+              <div className="list">
+                {projects.map(([n], i) => (
+                  <button key={n} aria-pressed={i === pick} onClick={() => setPick(i)}>{n}</button>
+                ))}
+              </div>
+              <article className="card detail" key={name}>
                 <img src={`/${img}.png`} alt={`${name} screenshot`} onError={hide} />
                 <h3>{name}</h3>
                 <p>{text}</p>
-                <small>{stack}</small>
+                <code>{stack}</code>
               </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="skills">
-          <h2>Skills</h2>
-          <dl>
-            {Object.entries(skills).map(([k, v]) => (
-              <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </section>
-
-        <section id="journey">
-          <h2>Experience and education</h2>
-          {timeline.map(([when, title, text]) => (
-            <div className="row" key={title}>
-              <span>{when}</span>
-              <div><h3>{title}</h3><p>{text}</p></div>
             </div>
-          ))}
-          <h3 className="sub">Certificates</h3>
-          <ul>{certificates.map((c) => <li key={c}>{c}</li>)}</ul>
-        </section>
+          </div>
+        )}
 
-        <section id="contact" className="contact">
-          <h2>Let’s work together</h2>
-          <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
-          <p>
-            <a href="tel:+923028814246">+92 302 8814246</a>
-            <a href="https://github.com/abdullahtalha22" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/abdullahtalha22/" target="_blank" rel="noreferrer">LinkedIn</a>
-          </p>
-        </section>
+        {tab === "Skills" && (
+          <div>
+            <h2>Skills</h2>
+            <div className="cards three">
+              {Object.entries(skills).map(([k, v]) => (
+                <div className="card" key={k}>
+                  <h3>{k}</h3>
+                  <div className="chips">{v.split(", ").map((x) => <span key={x}>{x}</span>)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === "Journey" && (
+          <div className="split top">
+            <div>
+              <h2>Experience and education</h2>
+              {timeline.map(([when, title, info]) => (
+                <div className="step" key={title}><code>{when}</code><h3>{title}</h3><p>{info}</p></div>
+              ))}
+            </div>
+            <div className="card">
+              <h3>Certificates</h3>
+              <ul>{certificates.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
+          </div>
+        )}
+
+        {tab === "Contact" && (
+          <div className="center">
+            <h2>Let’s build something</h2>
+            <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
+            <p>Islamabad, Pakistan</p>
+            <div>
+              <a className="btn" href="https://github.com/abdullahtalha22" target="_blank" rel="noreferrer">GitHub</a>
+              <a className="btn ghost" href="https://www.linkedin.com/in/abdullahtalha22/" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a className="btn ghost" href="tel:+923028814246">Call me</a>
+            </div>
+          </div>
+        )}
       </main>
-    </>
+    </div>
   );
 }
