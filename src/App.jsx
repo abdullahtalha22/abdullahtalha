@@ -11,12 +11,12 @@ const projects = [
 ];
 
 const skills = {
+  "Mobile": "Flutter, Dart, Firebase Auth, Firestore",
+  "Web": "React, JavaScript, HTML, CSS, Tailwind CSS",
   "Backend and .NET": "C#, ASP.NET Core, ASP.NET MVC, RESTful Web APIs, Entity Framework",
-  "Mobile": "Flutter, Dart, Firebase Auth, Firestore, REST integration",
-  "Databases": "SQL Server, database design and normalization",
-  "Security": "Authentication, claims, roles and permissions, secure data handling",
+  "Data and security": "SQL Server, Database design, Authentication, Roles and permissions",
   "Tools": "Git, GitHub, Postman, Photoshop, Microsoft Office",
-  "Working style": "Requirement gathering, planning, team coordination, communication",
+  "Working style": "Requirement gathering, Planning, Teamwork, Leadership, Communication",
 };
 
 const timeline = [
@@ -34,21 +34,19 @@ const certificates = [
   "Diploma in Computer Hardware and Software, AICMT, Apr 2012",
 ];
 
-const tabs = ["Home", "About", "Projects", "Skills", "Journey", "Contact"];
+const tabs = ["Home", "About", "Projects", "Skills", "Experience", "Contact"];
+const stats = [["6", "Mobile apps built"], ["2024", "Freelancing since"], ["3.39", "BSSE CGPA"], ["5", "Certificates"]];
+const services = [
+  ["Mobile App Development", "Cross-platform Android and iOS apps with Flutter, Dart and Firebase.", "M7 2h10v20H7z M11 18h2"],
+  ["Web and Backend Development", "Web apps and RESTful APIs with React, ASP.NET Core and SQL Server.", "M8 7l-5 5 5 5 M16 7l5 5-5 5"],
+  ["UI/UX Design", "Clean, responsive, user-centred interfaces that are easy to use.", "M4 4l7 17 2-8 8-2z"],
+];
 const fromHash = () => tabs.find((t) => "#" + t.toLowerCase() === window.location.hash) || "Home";
-const roles = ["Software Engineer", "Flutter Developer", ".NET Developer", "Mobile App Developer"];
-const stackList = ["Flutter","Dart","Firebase","C#","ASP.NET Core","SQL Server","REST APIs","Entity Framework","Git","Postman"];
 const hide = (e) => (e.currentTarget.style.display = "none");
+const link = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function App() {
   const [tab, setTab] = useState(fromHash);
-
-  const [role, setRole] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setRole((r) => (r + 1) % roles.length), 2800);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const sync = () => setTab(fromHash());
@@ -57,120 +55,116 @@ export default function App() {
   }, []);
 
   return (
-    <div className="shell">
+    <div className="app">
       <header>
-        <a href="#home" className="brand">Abdullah Talha</a>
+        <a href="#home" className="brand">ABDULLAH TALHA</a>
         <nav>
           {tabs.map((t) => (
             <a key={t} href={`#${t.toLowerCase()}`} aria-current={tab === t ? "page" : undefined}>{t}</a>
           ))}
         </nav>
+        <a href="#contact" className="btn small">Hire me</a>
       </header>
 
-      <main key={tab}>
-        {tab === "Home" && (
-          <div>
-            <div className="split">
-              <div className="intro">
-                <p className="hello">👋 Hello, I’m Abdullah Talha</p>
-                <h1><span className="role" key={role}>{roles[role]}</span></h1>
-                <p className="lead">I build mobile apps and secure backends with Flutter, Firebase, C# and ASP.NET Core.</p>
-                <a className="btn" href="#projects">View projects</a>
-                <a className="btn ghost" href="#contact">Hire me</a>
+      <main>
+        <div className="page" key={tab}>
+          {tab === "Home" && (
+            <div className="hero">
+              <div>
+                <h1>Hi! I’m Abdullah Talha, building <em>Digital Experiences.</em></h1>
+                <p className="lead">Mobile app and web developer. I turn ideas into scalable, secure and user-focused products.</p>
+                <a className="btn" href="#contact">Let’s connect</a>
+                <a className="btn alt" href="#projects">See my work</a>
               </div>
-              <div className="orbit">
-                <div className="ring" />
+              <div className="visual">
+                <div className="orb">AT</div>
                 <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
-                {["Flutter", ".NET", "Firebase", "SQL"].map((x) => <span key={x}>{x}</span>)}
+                {stats.map(([n, l]) => <div className="stat" key={l}><b>{n}</b><span>{l}</span></div>)}
               </div>
             </div>
-            <div className="marquee" aria-hidden="true">
-              <div>{[...stackList, ...stackList].map((x, i) => <span key={i}>{x}</span>)}</div>
-            </div>
-          </div>
-        )}
+          )}
 
-        {tab === "About" && (
-          <div className="split">
-            <div>
+          {tab === "About" && (
+            <>
               <h2>About me</h2>
-              <p className="lead">I combine practical mobile development with growing backend expertise, and deliver full-stack solutions independently.</p>
-            </div>
-            <div className="cards">
-              {[
-                ["Enterprise fintech", "Hands-on work with fintech applications and authentication modules."],
-                ["Secure access", "Claims, roles, permissions and careful data handling."],
-                ["APIs and data", "REST integration, SQL Server and database design."],
-                ["Idea to delivery", "Requirement analysis, planning and deployment as a freelancer."],
-              ].map(([h, p]) => <div className="card" key={h}><h3>{h}</h3><p>{p}</p></div>)}
-            </div>
-          </div>
-        )}
+              <p className="lead wide">I’m a software engineer based in Islamabad with hands-on experience in enterprise fintech applications, authentication modules and REST API integration. I combine practical mobile development with growing backend expertise in C# and .NET.</p>
+              <div className="cards three">
+                {services.map(([h, p, d]) => (
+                  <article className="card" key={h}>
+                    <div className="icon"><svg viewBox="0 0 24 24"><path d={d} /></svg></div>
+                    <h3>{h}</h3>
+                    <p>{p}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
 
-        {tab === "Projects" && (
-          <div>
-            <h2>Projects</h2>
-            <div className="grid">
-              {projects.map(([name, text, stack, img]) => (
-                <article className="card project" key={name}>
-                  <div className="shot">
-                    {name[0]}
-                    <img src={`/${img}.png`} alt={`${name} screenshot`} onError={hide} />
-                  </div>
-                  <h3>{name}</h3>
-                  <p>{text}</p>
-                  <code>{stack}</code>
-                </article>
-              ))}
-              <a className="card project more" href="https://github.com/abdullahtalha22" target="_blank" rel="noreferrer">
-                <h3>More on GitHub</h3>
-                <p>Browse my code</p>
-              </a>
-            </div>
-          </div>
-        )}
+          {tab === "Projects" && (
+            <>
+              <h2>Featured projects</h2>
+              <div className="cards works">
+                {projects.map(([name, text, stack, img]) => (
+                  <article className="card" key={name}>
+                    <div className="frame">
+                      {name[0]}
+                      <img src={`/${img}.png`} alt={`${name} screenshot`} onError={hide} />
+                    </div>
+                    <h3>{name}</h3>
+                    <p>{text}</p>
+                    <small>{stack}</small>
+                  </article>
+                ))}
+                <a className="card more" href="https://github.com/abdullahtalha22" {...link}>
+                  <h3>More on GitHub ↗</h3>
+                </a>
+              </div>
+            </>
+          )}
 
-        {tab === "Skills" && (
-          <div>
-            <h2>Skills</h2>
-            <div className="cards three">
-              {Object.entries(skills).map(([k, v]) => (
-                <div className="card" key={k}>
-                  <h3>{k}</h3>
-                  <div className="chips">{v.split(", ").map((x) => <span key={x}>{x}</span>)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+          {tab === "Skills" && (
+            <>
+              <h2>Skills and tools</h2>
+              <div className="cards three">
+                {Object.entries(skills).map(([k, v]) => (
+                  <article className="card" key={k}>
+                    <h3>{k}</h3>
+                    <div className="chips">{v.split(", ").map((x) => <span key={x}>{x}</span>)}</div>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
 
-        {tab === "Journey" && (
-          <div className="split top">
-            <div>
+          {tab === "Experience" && (
+            <>
               <h2>Experience and education</h2>
-              {timeline.map(([when, title, info]) => (
-                <div className="step" key={title}><code>{when}</code><h3>{title}</h3><p>{info}</p></div>
-              ))}
-            </div>
-            <div className="card">
-              <h3>Certificates</h3>
-              <ul>{certificates.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          </div>
-        )}
+              <div className="cards two">
+                <div>
+                  {timeline.map(([when, title, info]) => (
+                    <div className="row" key={title}><small>{when}</small><h3>{title}</h3><p>{info}</p></div>
+                  ))}
+                </div>
+                <article className="card">
+                  <h3>Certificates</h3>
+                  <ul>{certificates.map((c) => <li key={c}>{c}</li>)}</ul>
+                </article>
+              </div>
+            </>
+          )}
 
-        {tab === "Contact" && (
-          <div className="center">
-            <h2>Let’s build something</h2>
-            <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
-            <p>Islamabad, Pakistan</p>
-            <div>
-              <a className="btn" href="https://github.com/abdullahtalha22" target="_blank" rel="noreferrer">GitHub</a>
-              <a className="btn ghost" href="https://www.linkedin.com/in/abdullahtalha22/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="btn ghost" href="tel:+923028814246">Call me</a>
+          {tab === "Contact" && (
+            <div className="center">
+              <h2>Let’s work together</h2>
+              <p className="lead wide">Have an app or website in mind, or a role to fill? I’d be glad to hear from you.</p>
+              <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
+              <p>+92 302 8814246 · Islamabad, Pakistan</p>
+              <a className="btn" href="tel:+923028814246">Call me</a>
+              <a className="btn alt" href="https://github.com/abdullahtalha22" {...link}>GitHub</a>
+              <a className="btn alt" href="https://www.linkedin.com/in/abdullahtalha22/" {...link}>LinkedIn</a>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </main>
     </div>
   );
