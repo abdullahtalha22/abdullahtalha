@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 
 const projects = [
   ["Pakistan Tax Calculator", "Calculates withholding tax, salary tax and PTA mobile device tax using real tax-authority APIs.", "Flutter, Firebase, REST APIs", "tax-calculator"],
+  ["WonderTale", "Interactive storytelling app with animated story flows and custom onboarding.", "Flutter, Firebase", "wondertale", "https://github.com/abdullahtalha22/storyverse_app"],
   ["SoulVerse", "Islamic spiritual app with daily Quranic verses, prayers and push notifications.", "Flutter, Firebase", "soulverse"],
   ["BuyFly Shop", "E-commerce app with product browsing, cart management and Firebase-backed checkout.", "Flutter, Firebase", "buyfly-shop"],
   ["Medicine Reminder", "Medication scheduling, notifications and dose tracking.", "Flutter, Firebase", "medicine-reminder"],
   ["Travel Exploration", "Travel discovery with itinerary planning and real-time data.", "Flutter, Firebase", "travel-app"],
-  ["WonderTale", "Interactive storytelling app with animated story flows and custom onboarding.", "Flutter, Firebase", "wondertale"],
   ["This portfolio", "A responsive site showcasing my projects and skills.", "React", "portfolio"],
 ];
 
@@ -20,8 +20,8 @@ const skills = {
 };
 
 const timeline = [
-  ["2024 to present", "Freelance developer", "Delivering full-stack and mobile solutions independently, from requirements to deployment."],
-  ["2021 to 2025", "BS Software Engineering", "Abbottabad University of Science and Technology. CGPA 3.39."],
+  ["2024 to present", "Freelance developer", "Built many mobile and web projects for organizations, from requirements to deployment."],
+  ["2021 to 2025", "BS Software Engineering", "Abbottabad University of Science and Technology."],
   ["2016 to 2018", "F.Sc Pre-Medical", "Army Burn Hall College for Boys, Abbottabad."],
   ["2014 to 2016", "Matriculation (Science)", "Army Burn Hall College for Boys, Abbottabad."],
 ];
@@ -35,7 +35,26 @@ const certificates = [
 ];
 
 const tabs = ["Home", "About", "Projects", "Skills", "Experience", "Contact"];
-const stats = [["6", "Mobile apps built"], ["2024", "Freelancing since"], ["3.39", "BSSE CGPA"], ["5", "Certificates"]];
+const stats = [["5+", "Certificates"], ["2024", "Freelancing since"], ["Many", "Mobile and web projects built for organizations"]];
+const roles = ["Mobile App Developer", ".NET Developer", "Web Developer", "Flutter Developer", "Software Engineer"];
+
+function Typing() {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [del, setDel] = useState(false);
+
+  useEffect(() => {
+    const full = !del && n === roles[i].length;
+    const id = setTimeout(() => {
+      if (full) setDel(true);
+      else if (del && n === 0) { setDel(false); setI((i + 1) % roles.length); }
+      else setN(n + (del ? -1 : 1));
+    }, full ? 1500 : del ? 40 : 85);
+    return () => clearTimeout(id);
+  }, [i, n, del]);
+
+  return <em><span className="typing">{roles[i].slice(0, n)}</span></em>;
+}
 const services = [
   ["Mobile App Development", "Cross-platform Android and iOS apps with Flutter, Dart and Firebase.", "M7 2h10v20H7z M11 18h2"],
   ["Web and Backend Development", "Web apps and RESTful APIs with React, ASP.NET Core and SQL Server.", "M8 7l-5 5 5 5 M16 7l5 5-5 5"],
@@ -59,6 +78,7 @@ export default function App() {
       <header>
         <a href="#home" className="brand">ABDULLAH TALHA</a>
         <nav>
+          <i className="blob" style={{ "--i": tabs.indexOf(tab) }} />
           {tabs.map((t) => (
             <a key={t} href={`#${t.toLowerCase()}`} aria-current={tab === t ? "page" : undefined}>{t}</a>
           ))}
@@ -71,8 +91,8 @@ export default function App() {
           {tab === "Home" && (
             <div className="hero">
               <div>
-                <h1>Hi! I’m Abdullah Talha, building <em>Digital Experiences.</em></h1>
-                <p className="lead">Mobile app and web developer. I turn ideas into scalable, secure and user-focused products.</p>
+                <h1>Hi! I’m Abdullah Talha <Typing /></h1>
+                <p className="lead">I turn ideas into scalable, secure and user-focused products.</p>
                 <a className="btn" href="#contact">Let’s connect</a>
                 <a className="btn alt" href="#projects">See my work</a>
               </div>
@@ -104,7 +124,7 @@ export default function App() {
             <>
               <h2>Featured projects</h2>
               <div className="cards works">
-                {projects.map(([name, text, stack, img]) => (
+                {projects.map(([name, text, stack, img, code]) => (
                   <article className="card" key={name}>
                     <div className="frame">
                       {name[0]}
@@ -113,6 +133,7 @@ export default function App() {
                     <h3>{name}</h3>
                     <p>{text}</p>
                     <small>{stack}</small>
+                    {code && <a className="gh" href={code} {...link}>View code ↗</a>}
                   </article>
                 ))}
                 <a className="card more" href="https://github.com/abdullahtalha22" {...link}>
@@ -146,7 +167,7 @@ export default function App() {
                   ))}
                 </div>
                 <article className="card">
-                  <h3>Certificates</h3>
+                  <h3>Certificates (5+)</h3>
                   <ul>{certificates.map((c) => <li key={c}>{c}</li>)}</ul>
                 </article>
               </div>
@@ -159,8 +180,7 @@ export default function App() {
               <p className="lead wide">Have an app or website in mind, or a role to fill? I’d be glad to hear from you.</p>
               <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
               <p>+92 302 8814246 · Islamabad, Pakistan</p>
-              <a className="btn" href="tel:+923028814246">Call me</a>
-              <a className="btn alt" href="https://github.com/abdullahtalha22" {...link}>GitHub</a>
+              <a className="btn" href="https://github.com/abdullahtalha22" {...link}>GitHub</a>
               <a className="btn alt" href="https://www.linkedin.com/in/abdullahtalha22/" {...link}>LinkedIn</a>
             </div>
           )}
