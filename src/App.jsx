@@ -97,7 +97,7 @@ export default function App() {
                 <a className="btn alt" href="#projects">See my work</a>
               </div>
               <div className="visual">
-                <div className="orb">AT</div>
+                <div className="orb" />
                 <img src="/profile.png" alt="Abdullah Talha" onError={hide} />
                 {stats.map(([n, l]) => <div className="stat" key={l}><b>{n}</b><span>{l}</span></div>)}
               </div>
