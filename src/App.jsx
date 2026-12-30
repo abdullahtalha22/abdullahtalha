@@ -35,7 +35,7 @@ const certificates = [
 ];
 
 const tabs = ["Home", "About", "Projects", "Skills", "Experience", "Contact"];
-const stats = [["5+", "Certificates"], ["2024", "Freelancing since"], ["+" "Mobile and web projects built for organizations"]];
+const stats = [["5+", "Certificates"], ["2024", "Freelancing since"], ["+" , "Mobile and web projects built for organizations"]];
 const roles = ["Mobile App Developer", ".NET Developer", "Web Developer", "Flutter Developer", "Software Engineer"];
 
 function Typing() {
