@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -120,3 +121,11 @@ h1 em { font-style:normal; min-height:1.2em; }
   h1 { font-size:1.8rem; }
 }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+
+/* Contact icons */
+.contacts { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:1.5rem; }
+.contact { align-items:center; width:min(340px,100%); overflow-wrap:anywhere; }
+.contact i { display:grid; place-items:center; width:64px; height:64px; margin-bottom:.8rem; border-radius:50%; font-size:1.6rem; color:#04121f; background:linear-gradient(135deg,#4da3ff,#2ee6c5); box-shadow:0 0 22px #22d3ee66; animation:float 2.5s ease-in-out infinite alternate; }
+.contact:nth-child(2) i { background:linear-gradient(135deg,#ff8a7a,#ffd166); }
+.contact:nth-child(3) i { background:linear-gradient(135deg,#ffd166,#2ee6c5); }
+.contact span { color:var(--muted); }
