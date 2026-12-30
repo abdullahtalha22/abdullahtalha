@@ -35,7 +35,7 @@ const certificates = [
 ];
 
 const tabs = ["Home", "About", "Projects", "Skills", "Experience", "Contact"];
-const stats = [["5+", "Certificates"], ["2024", "Freelancing since"], ["+" , "Mobile and web projects built for organizations"]];
+const stats = [["5+", "Certificates"], ["2024", "Freelancing since"], ["Many", "Mobile and web projects built for organizations"]];
 const roles = ["Mobile App Developer", ".NET Developer", "Web Developer", "Flutter Developer", "Software Engineer"];
 
 function Typing() {
@@ -178,10 +178,24 @@ export default function App() {
             <div className="center">
               <h2>Let’s work together</h2>
               <p className="lead wide">Have an app or website in mind, or a role to fill? I’d be glad to hear from you.</p>
-              <a className="mail" href="mailto:abdullah.talha22@gmail.com">abdullah.talha22@gmail.com</a>
-              <p>+92 302 8814246 · Islamabad, Pakistan</p>
-              <a className="btn" href="https://github.com/abdullahtalha22" {...link}>GitHub</a>
-              <a className="btn alt" href="https://www.linkedin.com/in/abdullahtalha22/" {...link}>LinkedIn</a>
+              <div className="contacts">
+                {[
+                  ["fas fa-phone", "Phone", "+92 302 8814246"],
+                  ["fas fa-envelope", "Email", "abdullah.talha22@gmail.com", "mailto:abdullah.talha22@gmail.com"],
+                  ["fas fa-location-dot", "Location", "Islamabad, Pakistan"],
+                  ["fab fa-github", "GitHub", "abdullahtalha22", "https://github.com/abdullahtalha22"],
+                  ["fab fa-linkedin-in", "LinkedIn", "abdullahtalha22", "https://www.linkedin.com/in/abdullahtalha22/"],
+                ].map(([icon, label, value, url]) => {
+                  const Tag = url ? "a" : "div";
+                  return (
+                    <Tag className="card contact" key={label} {...(url ? { href: url, ...link } : {})}>
+                      <i className={icon} aria-hidden="true" />
+                      <h3>{label}</h3>
+                      <span>{value}</span>
+                    </Tag>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
